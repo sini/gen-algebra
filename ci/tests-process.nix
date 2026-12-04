@@ -132,9 +132,25 @@
           done
         done
 
+        # A node built by the formers and then visited by checkTerm costs exactly 258 thunks: 136 to
+        # build, mint and walk it, and 122 for the visit's one re-mint of the node from its own fields,
+        # on every evaluator column. Read as the per-node slope over an Attrs term of 50, 200 and 400
+        # Lit children, so the constant cost of the call cancels. A checker that does not re-mint
+        # reads 136; a second re-mint per visit reads more than 258. The bound is exact, so any change
+        # to a visit's cost must move it by name.
+        v=""
+        for m in 50 200 400; do
+          cellCount "visit-$m"
+          [ "$val" = "true" ] || die "visit-$m" "expected value true, got '$val'"
+          v="$v $thunks"
+        done
+        set -- $v
+        [ $(($2 - $1)) -eq $((258 * 150)) ] && [ $(($3 - $2)) -eq $((258 * 200)) ] ||
+          die visit-400 "a checkTerm visit costs $((($2 - $1) / 150)) / $((($3 - $2) / 200)) thunks per node from 50 to 200 to 400 nodes (thunks $1 / $2 / $3), expected exactly 258"
+
         # 0/0 is a false pass: the runner must have executed every cell above.
-        [ "$ran" = "19" ] || die runner "expected 19 evaluations, ran $ran"
-        echo "tests-process: 19 cells, every exit read unpiped; empty-attrset mints $e1 for 1 and $e8 for 8, spy control $control; per-step slopes at 8/16/32/64 steps (thunks and envs bytes bound, calls reported):$summary"
+        [ "$ran" = "22" ] || die runner "expected 22 evaluations, ran $ran"
+        echo "tests-process: 22 cells, every exit read unpiped; empty-attrset mints $e1 for 1 and $e8 for 8, spy control $control; per-step slopes at 8/16/32/64 steps (thunks and envs bytes bound, calls reported):$summary checkTerm visit thunks $1 / $2 / $3 at 50 / 200 / 400 nodes, 258 per node"
       '';
     };
 }
