@@ -617,4 +617,16 @@ in
         };
       };
     };
+  # ★ AN UNMINTED PAIR THAT IS NOT THE SAME VALUE IS REFUSED BY NAME (den-hoag-jv430 Q3 "A", U4-p1).
+  # `? __mint` is `false` on a non-attrset, so two integers are the rule's whole domain at its
+  # smallest; the control is the same value, which still decides `true`.
+  flake.testsError.unminted-pair-refusals.test-two-unequal-unminted-values-refuse-by-name = {
+    expr =
+      assert genAlgebra.conservativeEq 1 1;
+      genAlgebra.conservativeEq 1 2;
+    expectedError = {
+      type = "ThrownError";
+      msg = "^gen-algebra: conservativeEq: `<unnamed>' and `<unnamed>' carry no mint and are not provably the same value; build the type through gen-types' constructors, register its predicate, or derive it with `deriveType`$";
+    };
+  };
 }

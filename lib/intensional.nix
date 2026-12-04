@@ -867,8 +867,8 @@ let
   # components: ADR-0034's decision clause, "where it decides rather than mints, it
   # compares the reified value itself under Nix `==`". Its precision there is an allocation
   # artefact on lambda-carrying values, so two separately-constructed equal-shaped values compare
-  # unequal and that arm merges strictly LESS than Fig. 5; on inert values it both identifies and
-  # separates.
+  # unequal and that arm merges strictly LESS than Fig. 5. Where neither operand carries `__mint` it
+  # only identifies: an unequal answer there is a refusal by name, never `false` (the last arm).
   #
   # ★ THERE IS NO NAME ARM. An unmigrated value's `name` is its program point, and deciding on it
   # alone merges strictly MORE — two values at one point with differing closures would compare EQUAL
@@ -926,6 +926,15 @@ let
         }
     else if ia ? minted && ib ? minted then
       ia.minted == ib.minted
+    # ★ AN UNMINTED PAIR DECIDES ONLY ITS SAMENESS (Q3 "A"). Neither operand carries `__mint` (read
+    # first; `? __mint` forces no record and is `false` on a non-attrset): the reified value's `==`
+    # answering `true` is the same value; `false` is no proof of difference (a rebuilt copy, two
+    # allocations of one closure), so it refuses by name. One minted operand keeps `false` below.
+    else if !(a ? __mint) && !(b ? __mint) then
+      if subjectAt sa a == subjectAt sb b then
+        true
+      else
+        throw "gen-algebra: conservativeEq: `${nameOf a}' and `${nameOf b}' carry no mint and are not provably the same value; build the type through gen-types' constructors, register its predicate, or derive it with `deriveType`"
     else
       subjectAt sa a == subjectAt sb b;
 in

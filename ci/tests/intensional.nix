@@ -262,15 +262,15 @@ in
   # ★ THE UNMIGRATED REGIME DECIDES ON CONTENT, NOT ON THE NAME (ADR-0034, den-hoag-3f39). Two
   # values at one program point with differing closures and differing behaviour used to compare
   # EQUAL on `name` alone — the coarsening Fig. 5 forbids. They now fall through to the reified
-  # comparison, which separates them.
+  # comparison, which does not identify them; neither carries `__mint`, so the unequal answer is a
+  # refusal by name (den-hoag-jv430 Q3 "A"), never `false`.
   #
   # CONTROLS in the same cell: the pair still shares its name, so the name cannot be what separates
   # it; a value against itself and an inert equal-shaped rebound pair still identify, so the
-  # relation is not constant-false; distinct names still separate, so it is not constant-true. The
-  # `closureOnly` pair shares the `fn` cell and differs in `closure` alone, so allocation cannot
-  # separate it: it is the row that reds when `closure` leaves the comparison subject. The
-  # rebound LAMBDA-carrying pair is the priced loss — separately allocated lambdas compare unequal,
-  # which merges strictly less than Fig. 5 and never more.
+  # relation is not constant-refusal; distinct names are not identified, so it is not constant-true.
+  # The `closureOnly` pair shares the `fn` cell and differs in `closure` alone, so allocation cannot
+  # separate it: it is the row that reds when `closure` leaves the comparison subject. The rebound
+  # LAMBDA-carrying pair, separately allocated lambdas, is refused rather than called different.
   flake.tests.intensional.test-unmigrated-decides-on-content-not-name =
     let
       base = {
@@ -297,26 +297,26 @@ in
     in
     {
       expr = {
-        differingClosures = conservativeEq u1 u7;
-        closureOnly = conservativeEq u1 (base // { closure.k = 7; });
+        differingClosures = refuses (conservativeEq u1 u7);
+        closureOnly = refuses (conservativeEq u1 (base // { closure.k = 7; }));
         behavioursDiffer = (u1 "x") != (u7 "x");
         regime = genAlgebra.regimeTagOf (genAlgebra.identityOf u1);
         controlNamesEqual = u1.name == u7.name;
         controlSelf = conservativeEq u1 u1;
-        controlDistinctNames = conservativeEq u1 (base // { name = "other"; });
+        controlDistinctNames = refuses (conservativeEq u1 (base // { name = "other"; }));
         inertReboundEqual = conservativeEq (base // { closure.k = 1; }) (base // { closure.k = 1; });
-        lambdaCarryingRebound = conservativeEq (lambdaCarrying 1) (lambdaCarrying 2);
+        lambdaCarryingRebound = refuses (conservativeEq (lambdaCarrying 1) (lambdaCarrying 2));
       };
       expected = {
-        differingClosures = false;
-        closureOnly = false;
+        differingClosures = true;
+        closureOnly = true;
         behavioursDiffer = true;
         regime = "u";
         controlNamesEqual = true;
         controlSelf = true;
-        controlDistinctNames = false;
+        controlDistinctNames = true;
         inertReboundEqual = true;
-        lambdaCarryingRebound = false;
+        lambdaCarryingRebound = true;
       };
     };
 
@@ -357,7 +357,11 @@ in
           );
           withOrdinaryKey = decides (eqOn { zz = throw "plain"; } { zz = throw "plain"; });
           withNoRefusal = eqOn { zz = "v"; } { zz = "v"; };
-          withNoRefusalDiffering = eqOn { zz = "v"; } { zz = "w"; };
+          withNoRefusalDiffering =
+            let
+              r = builtins.tryEval (eqOn { zz = "v"; } { zz = "w"; });
+            in
+            if r.success then r.value else "REFUSED";
         };
       boundary = {
         withRefusingIdKey = false;
@@ -376,8 +380,12 @@ in
           };
         };
       };
+      # An unminted pair that is not the same value refuses by name (den-hoag-jv430 Q3 "A"); the
+      # sealed regime carries `__mint` and keeps `false`.
       expected = {
-        unmigrated = boundary;
+        unmigrated = boundary // {
+          withNoRefusalDiffering = "REFUSED";
+        };
         sealed = boundary;
       };
     };
@@ -399,13 +407,13 @@ in
     in
     {
       expr = {
-        differ = conservativeEq (r 1 { }) (r 2 { });
-        differInSize = conservativeEq (r 1 { }) (r 1 { y = 1; });
+        differ = refuses (conservativeEq (r 1 { }) (r 2 { }));
+        differInSize = refuses (conservativeEq (r 1 { }) (r 1 { y = 1; }));
         decidesAtTheThrow = (builtins.tryEval (conservativeEq (r 1 { }) (r 1 { }))).success;
       };
       expected = {
-        differ = false;
-        differInSize = false;
+        differ = true;
+        differInSize = true;
         decidesAtTheThrow = false;
       };
     };
