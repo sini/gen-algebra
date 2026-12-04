@@ -613,6 +613,96 @@ in
       "term-not-constructed"
     ];
   };
+  # A carried `__mint` is admitted only as the mint of the record's own fields (this instance's
+  # authority) or the no-authority mint: a `//` over a term, a transplanted or a forged memo is not.
+  mint-not-of-its-fields-refused = {
+    expr =
+      let
+        lit1 = term.lit 1;
+        forged = m: {
+          __bodyTerm = "Lit";
+          value = 1;
+          __mint = m;
+        };
+      in
+      map (t: code (checkTerm { } t)) [
+        (forged { minted = "forged"; })
+        (forged { unmintable = "forged"; })
+        (lit1 // { value = 2; })
+        (term.lit 2 // { inherit (lit1) __mint; })
+        (term.attrs { a = forged { minted = "forged"; }; })
+        (term.attrs {
+          a = lit1 // {
+            value = 2;
+          };
+        })
+        (
+          term.attrs { a = lit1; }
+          // {
+            attrs = {
+              a = term.lit 2;
+            };
+          }
+        )
+      ];
+    expected = [
+      "term-not-constructed"
+      "term-not-constructed"
+      "term-not-constructed"
+      "term-not-constructed"
+      "term-not-constructed"
+      "term-not-constructed"
+      "term-not-constructed"
+    ];
+  };
+  mint-of-its-fields-admitted = {
+    expr =
+      let
+        lit1 = term.lit 1;
+      in
+      map (t: code (checkTerm { } t)) [
+        lit1
+        (term.attrs {
+          a = term.lit 1;
+          b = term.attrs { c = term.lit "s"; };
+        })
+        (term.all [
+          (term.has "x")
+          (term.not (term.eq [ "y" ] (term.lit "z")))
+        ])
+        ((genAlgebra.term null).term.lit 1)
+        {
+          __bodyTerm = "Lit";
+          value = 1;
+          inherit (lit1) __mint;
+        }
+      ];
+    expected = [
+      "admitted"
+      "admitted"
+      "admitted"
+      "admitted"
+      "admitted"
+    ];
+  };
+  # The remedy names both causes: a `//` rewrite, and a minted term met by another authority.
+  mint-refusal-names-both-causes = {
+    expr =
+      let
+        r = (genAlgebra.term null).checkTerm { } (term.lit 1);
+        remedy = r.left.witness.remedy or "";
+      in
+      [
+        (r.left.code or "admitted")
+        (builtins.match ".*`//`.*" remedy != null)
+        (builtins.match ".*minting authority.*" remedy != null)
+      ];
+    expected = [
+      "term-not-constructed"
+      true
+      true
+    ];
+  };
   hand-spelled-unknown-former-names-it = {
     expr = (checkTerm { } { __bodyTerm = "Frobnicate"; }).left.witness.former;
     expected = "Frobnicate";

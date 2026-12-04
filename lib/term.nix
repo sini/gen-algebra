@@ -221,6 +221,10 @@ let
       ) c
     else
       throw "term: unencodable child";
+  # The memo every former writes when the instance has no minting authority: a constant per former.
+  noAuthorityMint = former: {
+    unmintable = "term: this ${former} term was built by an instance with no minting authority (hashIdentity = null); it has no identity (ADR-0034, REFUSED)";
+  };
   mintNode =
     former: fields:
     let
@@ -239,9 +243,7 @@ let
       );
     in
     if hashIdentity == null then
-      {
-        unmintable = "term: this ${former} term was built by an instance with no minting authority (hashIdentity = null); it has no identity (ADR-0034, REFUSED)";
-      }
+      noAuthorityMint former
     else if attempt.success then
       { minted = attempt.value; }
     else
@@ -530,6 +532,27 @@ let
             node = builtins.typeOf v;
             inherit vocabulary;
           };
+      # A term is what the formers build from its own fields, so its carried `__mint` must be the
+      # mint of those fields under this instance's authority, or the no-authority mint (which
+      # confers no identity). Read after the children have passed, so the recompute reads checked memos.
+      minted =
+        t:
+        if
+          t.__mint == noAuthorityMint t.__bodyTerm
+          ||
+            t.__mint == mintNode t.__bodyTerm (
+              builtins.removeAttrs t [
+                "__bodyTerm"
+                "__mint"
+              ]
+            )
+        then
+          ok t
+        else
+          refuse "term-not-constructed" {
+            former = t.__bodyTerm;
+            remedy = "its `__mint` is not the mint of its own fields: either a `//` over a term kept the mark while changing what it stands for, or the term was built under a different minting authority than this checker's; build the term with this instance's formers";
+          };
       go =
         t:
         if isRefusal t then
@@ -567,12 +590,12 @@ let
           let
             r = traverseAttrs t.attrs attrChild;
           in
-          if isRefusal r then r else ok t
+          if isRefusal r then r else minted t
         else
           let
             bad = firstRefusal (map go (children t));
           in
-          if bad != null then bad else ok t;
+          if bad != null then bad else minted t;
     in
     go;
 

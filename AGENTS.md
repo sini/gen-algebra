@@ -123,7 +123,7 @@ No `isRight` / `fromRight` / `bimap` — consumers test `? right` / `? left` dir
 **`__` keys crossing the boundary** (R12 stated contracts; the census that reads these lines takes the
 first line of each):
 
-- `__mint` — writer `mkIntensional` (`lib/intensional.nix`), also written by gen-types (`lib/checkers.nix`) and gen-schema (`lib/entry-type.nix`, `lib/refined.nix`); readers `identityOf` (the IDENTITY) and `hasMark`/`markOf` (the MARK) (same file); read by gen-aspects, gen-dispatch, gen-merge, gen-program, gen-schema, gen-scope, gen-select and gen-types:
+- `__mint` — writers `mkIntensional` (`lib/intensional.nix`) and the term formers' `mk` (`lib/term.nix`), also written by gen-aspects (`lib/guard-term.nix` `checkGuardAt`), gen-program (`lib/policy-body.nix` `ruleMint`, `iterationMint`, `firingMint`), gen-types (`lib/checkers.nix`) and gen-schema (`lib/entry-type.nix`, `lib/refined.nix`); readers `identityOf` (the IDENTITY) and `hasMark`/`markOf` (the MARK) (same file); read by gen-aspects, gen-dispatch, gen-merge, gen-program, gen-schema, gen-scope, gen-select and gen-types:
   the identity regime as a TAGGED SUM, `{ minted = "<digest>"; }` or `{ unmintable = { ctor; reason; }; }`.
   A reader dispatches on the tag through `identityOf` and never branches on `? __mint` and then reads
   `.minted` raw. **A MARK IS NOT AN IDENTITY:** a value carrying a mark beside a non-empty `__sealed` (a
@@ -147,7 +147,9 @@ first line of each):
 - `__bodyTerm` — writer the term formers' `mk` (`lib/term.nix`); readers `isTerm` and `checkTerm` (same file); read by gen-aspects, gen-bind, gen-program and gen-rules:
   the former tag of a body term. **A term is a record a former built; it carries `__mint`**, one arm of
   the tagged sum above. `checkTerm` refuses a record that spells `__bodyTerm` without a `__mint`
-  carrying `minted` or `unmintable` as `term-not-constructed`, naming its `former` (den-hoag-s1ua7). A
+  that is the mint of its own fields under the instance's authority, or the no-authority mint, as
+  `term-not-constructed`, naming its `former` (den-hoag-s1ua7): a `//` over a term, a transplanted or
+  hand-spelled memo, and a minted term checked under a different authority than the one that minted it are each refused. A
   refusal is recognised only by the `term` instance's exported `isRefusal`, exact to `refuse`'s shape
   (`{ left = { code = <string>; witness; }; }`); a consumer tests neither sum by a shape of its own.
 
