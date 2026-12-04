@@ -66,12 +66,33 @@ let
     in
     builtins.deepSeq e "${toString (builtins.length (builtins.attrNames e))}:${e.shared}";
 
+  # visit-<n>: an Attrs term of n Lit children, built by a hash-authority instance, checked by
+  # checkTerm, then its root identity read. Each child is one checkTerm visit, and a visit
+  # re-mints the node from its own fields to admit its carried `__mint`.
+  T = A.term (import (/. + identitySrc + "/lib")).hashIdentity;
+  visit =
+    n:
+    let
+      term = T.term.attrs (
+        builtins.listToAttrs (
+          builtins.genList (i: {
+            name = "k${toString i}";
+            value = T.term.lit i;
+          }) n
+        )
+      );
+    in
+    (T.checkTerm { } term ? right) && (A.identityOf term ? minted);
+
   # curve-<fold>-<m>
   parts = builtins.match "curve-([a-z]+)-([0-9]+)" arm;
+  visitN = builtins.match "visit-([0-9]+)" arm;
 in
 if mints ? ${arm} then
   # the tags themselves are forced, so every mint they need runs; the value is their count
   builtins.deepSeq mints.${arm} (builtins.length mints.${arm})
+else if visitN != null then
+  visit (builtins.fromJSON (builtins.head visitN))
 else if parts == null then
   throw "tests-process-cells: unknown arm '${arm}'"
 else
