@@ -123,7 +123,7 @@ No `isRight` / `fromRight` / `bimap` — consumers test `? right` / `? left` dir
 **`__` keys crossing the boundary** (R12 stated contracts; the census that reads these lines takes the
 first line of each):
 
-- `__mint` — writer `mkIntensional` (`lib/intensional.nix`), also written by gen-types (`lib/checkers.nix`) and gen-schema (`lib/entry-type.nix`, `lib/refined.nix`); readers `identityOf` (the IDENTITY) and `hasMark`/`markOf` (the MARK) (same file); read by gen-aspects, gen-dispatch, gen-merge, gen-program, gen-schema, gen-scope, gen-select and gen-types:
+- `__mint` — writer `mkIntensional` (`lib/intensional.nix`), also written by gen-types (`lib/checkers.nix`) and gen-schema (`lib/entry-type.nix`, `lib/refined.nix`); readers `identityOf` (the IDENTITY) and `hasMark`/`markOf` (the MARK) (same file); read by gen-aspects, gen-dispatch, gen-merge, gen-program, gen-rules (`ci/tests/door.nix`), gen-schema, gen-scope, gen-select and gen-types; pinned by gen (`ci/surface-paths.nix`):
   the identity regime as a TAGGED SUM, `{ minted = "<digest>"; }` or `{ unmintable = { ctor; reason; }; }`.
   A reader dispatches on the tag through `identityOf` and never branches on `? __mint` and then reads
   `.minted` raw. **A MARK IS NOT AN IDENTITY:** a value carrying a mark beside a non-empty `__sealed` (a
@@ -150,6 +150,16 @@ first line of each):
   carrying `minted` or `unmintable` as `term-not-constructed`, naming its `former` (den-hoag-s1ua7). A
   refusal is recognised only by the `term` instance's exported `isRefusal`, exact to `refuse`'s shape
   (`{ left = { code = <string>; witness; }; }`); a consumer tests neither sum by a shape of its own.
+- `__entries` — writers `empty`, `extend`, `restrict`, `fromAttrs`, `update`, `combine`, `mixin` and `combine'` (`lib/rec.nix`), published as `record.*`; readers the record operations (`select`, `has`, `depth`, `emit`, `emitAll`, `show`, same file); pinned by gen (`ci/surface-paths.nix`, `record.empty.__entries`):
+  a record's fields, each label mapped to its STACK of values (the head is the visible value, the tail
+  what a later layer shadowed). A consumer reads a record through `record.*` and never through this key.
+- `__order` — writers `empty`, `extend`, `restrict`, `fromAttrs`, `update`, `combine`, `mixin` and `combine'` (`lib/rec.nix`), published as `record.*`; readers `labels`, `show` and `showCompact` (same file); pinned by gen (`ci/surface-paths.nix`, `record.empty.__order`):
+  the record's labels in first-insertion order, exactly the labels `__entries` carries. It is what
+  makes a record's rendering and its label list deterministic; a consumer reads it through `labels`.
+- `__departed` — writers `componentsPreimage` (the sealed map's departure record) and `subjectEntry` (a departed component's entry) (`lib/intensional.nix`); readers `departureOf`, `propagatesDeparture` and `sealedCollisionEq` (same file); read by gen-schema (`lib/entry-type.nix`), gen-scope (`lib/cascade.nix`) and gen-types (`lib/default.nix`, which strips it before naming a type's components):
+  the one reserved key of a `__sealed` map, `{ <component> = <reason>; }`, present exactly when some
+  component is not the value its producer completed and absent otherwise. A reader asks `? __departed`
+  on the map and refuses or compares rather than deciding equal; it never treats the key as a component.
 
 ## The zero-inputs contract, and what it binds
 
