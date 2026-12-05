@@ -144,7 +144,7 @@ first line of each):
   declaration names a `completion`, and a declaration that is not a record of field names, or names a
   completion the value does not carry as a function, is refused by name. A value declaring nothing
   holds. This library reads no vocabulary's field spelling; each producer names its own.
-- `__bodyTerm` — writer the term formers' `mk` (`lib/term.nix`); readers `isTerm` and `checkTerm` (same file); read by gen-aspects, gen-bind, gen-program and gen-rules:
+- `__bodyTerm` — writer the term formers' `mk` (`lib/term.nix`); readers `isTerm` and `checkTerm` (same file); read by gen-aspects, gen-bind, gen-program and gen-rules; pinned by gen (`ci/surface-paths.nix`, `pred.always.__bodyTerm`):
   the former tag of a body term. **A term is a record a former built; it carries `__mint`**, one arm of
   the tagged sum above. `checkTerm` refuses a record that spells `__bodyTerm` without a `__mint`
   carrying `minted` or `unmintable` as `term-not-constructed`, naming its `former` (den-hoag-s1ua7). A
