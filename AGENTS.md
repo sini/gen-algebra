@@ -138,12 +138,24 @@ first line of each):
   (gen-dispatch `lib/core/rule.nix`); gen-select and gen-types import this one. The parity of those
   definitions is `den-hoag-xxybl`'s. **Home defaulted, reversible** (`den-hoag-4kh.53.53` OQ1, arm A): re-opened if
   `den-hoag-7gp66` OQ1 places the identity readers at gen-identity.
-- `__witness` — writers gen-types (`lib/checkers.nix` `completedType`, published as `typeWitness`), gen-merge (`lib/types.nix`, `lib/interface.nix`, at each tie of `__typeSelf`) and gen-schema (`lib/entry-type.nix` `completed`); readers `standingOf` and `identityOf` (`lib/intensional.nix`), reached through `conservativeEq`:
+- `__sealed` — writers gen-types (`lib/checkers.nix` `mkIdentity`, which gen-schema's `refined` calls) and gen-schema (`lib/entry-type.nix` `mkSchemaEntryType`, both branches), copied through by gen-merge (`lib/types.nix`, `lib/interface.nix`, listed in `deriveClasses.identity`); readers `sealsSomething`, `componentsPreimage`, `propagatesDeparture` and `conservativeEq` (`lib/intensional.nix`); read by gen-types (`lib/default.nix`, `typeEq`, `idOf` and `payloadOf`), gen-schema (`lib/entry-type.nix`, `kindEq`), gen-merge (`lib/default.nix`, `completeParametric`), gen-scope (`lib/cascade.nix`, `kindValueDefect` and `sameKindValue`) and gen-select (`lib/default.nix`, `kindKey` and `projectedKindKey`); pinned by gen (`ci/surface-paths.nix`):
+  the map from each SEALED component's path to its comparison subject (a lambda in its slot, a
+  registered construction's declared subject, a sealed member's record, a minted member's own
+  `__sealed`, a kind value's sealed types and open-module closures), `{ }` where the mark is a total
+  identity. It is total on every producer, a type record and a kind value alike, so its one line is
+  here, beside `__mint`, with the reader common to both producers (`identityOf`). The mark is blind to
+  it, so it is never a key alone: a reader decides over the mark and the map together, and two values
+  that mint one mark and differ only at sealed components are refused by name (`sealedCollisionEq`).
+  Its one reserved key is `__departed` (below). gen-memo's `{ __sealed = true; }` (`lib/hash.nix`) is a
+  hash-image stand-in, another meaning.
+- `__witness` — writers `mkIntensional` (`lib/intensional.nix`, `intensionalWitness`), gen-types (`lib/checkers.nix` `completedType`, published as `typeWitness`), gen-merge (`lib/types.nix`, `lib/interface.nix`, at each tie of `__typeSelf`) and gen-schema (`lib/entry-type.nix` `completed`); readers `witnessOf` and `standingOf` (`lib/intensional.nix`), reached through `identityOf` and `conservativeEq`; also read by gen-types (`lib/checkers.nix`, `rewritesMark`, its stamp re-check); pinned by gen (`ci/surface-paths.nix`):
   a producer's declaration of the fields that witness its mark, by NAME: `{ completion = "<field>"; checks = { <field> = "<witness field>"; }; }`. `completion` names the field holding `_: <the completed value>`, and a value departing from it is refused by name; `checks` names fields published
   beside a witness, and a value whose field no longer holds its witness is compared. A marked value's
   declaration names a `completion`, and a declaration that is not a record of field names, or names a
   completion the value does not carry as a function, is refused by name. A value declaring nothing
-  holds. This library reads no vocabulary's field spelling; each producer names its own.
+  holds. This library reads no vocabulary's field spelling; each producer names its own. The one
+  line is here because the declaration's shape is this library's (`den-hoag-7gp66` OQ2) and so is the
+  one comparison that reads it (ADR-0034); the producers' AGENTS.md point here.
 - `__bodyTerm` — writer the term formers' `mk` (`lib/term.nix`); readers `isTerm` and `checkTerm` (same file); read by gen-aspects, gen-bind, gen-program and gen-rules; pinned by gen (`ci/surface-paths.nix`, `pred.always.__bodyTerm`):
   the former tag of a body term. **A term is a record a former built; it carries `__mint`**, one arm of
   the tagged sum above. `checkTerm` refuses a record that spells `__bodyTerm` without a `__mint`
