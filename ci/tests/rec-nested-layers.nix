@@ -74,7 +74,7 @@ let
     "a"
   ];
 
-  # Three layers at a.b whose suffix pre-folded differs from the whole (qif85 cells).
+  # Three layers at a.b whose suffix pre-folded differs from the whole.
   L0 = {
     a.b = 5;
   };
