@@ -1,4 +1,4 @@
-# The term algebra's gating cells (den-hoag-lwbb1 unit 1), from ../term-cells.nix.
+# The term algebra's gating cells, from ../term-cells.nix.
 { genAlgebra, genIdentity, ... }:
 {
   flake.tests.term = builtins.listToAttrs (

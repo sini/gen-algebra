@@ -1,4 +1,4 @@
-# The term algebra's gating cells (den-hoag-lwbb1 unit 1, §3a). Shared by
+# The term algebra's gating cells. Shared by
 # ci/tests/term.nix (nix-unit) and the three-evaluator probe in den-ag-design's report. Every
 # `expr` is JSON-representable so the probe can print what it got.
 { genAlgebra, genIdentity }:
@@ -584,7 +584,7 @@ in
     expr = code (checkTerm { } (term.apply "nope" [ ]));
     expected = "term-vocabulary";
   };
-  # den-hoag-s1ua7 / den-hoag-3nr2o: a refusal and a term are recognised exactly to their
+  # A refusal and a term are recognised exactly to their
   # constructors. A record that spells `__bodyTerm` without a mint from the formers is refused by name;
   # a `left` whose code is not a string is data; a mint-less child makes its parent unmintable by name.
   hand-spelled-term-refused = {
@@ -816,7 +816,7 @@ in
       }).left.witness.got or "<admitted>";
     expected = "path";
   };
-  # ── resolveFields (den-hoag-bgeum; ADR-0010 §4(a) clause 3): each field resolved at its own read ──
+  # ── resolveFields (ADR-0010 §4(a) clause 3): each field resolved at its own read ──
   # A refusing member is handed to `onLeft` with its path; its siblings resolve. resolveTerm over the
   # same body refuses whole (the control).
   resolve-fields-per-field = {

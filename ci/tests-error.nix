@@ -450,7 +450,7 @@ in
       };
     };
 
-  # ★ A `//` COPY OF A REGISTERED CONSTRUCTION IS NOT THE VALUE ITS PRODUCER COMPLETED (den-hoag-28dnv).
+  # ★ A `//` COPY OF A REGISTERED CONSTRUCTION IS NOT THE VALUE ITS PRODUCER COMPLETED.
   # `mkIntensional` declares its completion witness, so a copy that keeps the declared subject while
   # changing the value is refused by name, never decided by the subject it carried over. One cell per
   # `//` shape: an extension, another construction's subject carried over (the field set unchanged), an

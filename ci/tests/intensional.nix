@@ -23,7 +23,7 @@ let
   #
   # ★ THE SUITE MAY TAKE IT ANYWAY, AND THAT IS A RULING. The zero-inputs contract binds the
   # LIBRARY, not this directory: what it protects is a consumer's closure, and a consumer resolves
-  # `../lib` and never ci's lock (owner, 2026-08-20, den-hoag-soa1 — "ci/ has its own flake").
+  # `../lib` and never ci's lock (owner, 2026-08-20 — "ci/ has its own flake").
   #
   # ★ WHAT THAT BUYS, stated because the stand-in it replaces was honest about its own limits: a
   # stub could carry the CONSTRUCTOR's arms and nothing else, so the composition of encoder and
@@ -208,7 +208,7 @@ in
 
   ## Cost — nothing is minted, and comparing forces the subject.
 
-  # A registered construction is COMPARED, never minted (den-hoag-hhki8): it carries no digest, so
+  # A registered construction is COMPARED, never minted: it carries no digest, so
   # constructing one whose `args` carry a throwing thunk succeeds, and reading its `name` and calling
   # it both succeed. Its regime is the compared one, with no exact key; deciding about it compares its
   # declared subject, which is what reaches the thunk.
@@ -259,7 +259,7 @@ in
   # pointer fast path: two independently built records differ at `__functor` before any payload is
   # reached, and a cell built that way would measure the ordering accident, not the comparison.
 
-  # ★ THE UNMIGRATED REGIME DECIDES ON CONTENT, NOT ON THE NAME (ADR-0034, den-hoag-3f39). Two
+  # ★ THE UNMIGRATED REGIME DECIDES ON CONTENT, NOT ON THE NAME (ADR-0034). Two
   # values at one program point with differing closures and differing behaviour used to compare
   # EQUAL on `name` alone — the coarsening Fig. 5 forbids. They now fall through to the reified
   # comparison, which separates them.
@@ -410,7 +410,7 @@ in
       };
     };
 
-  # ★ THE COMPLETION WITNESS KEEPS WHAT THE ENCODER PROMISED (den-hoag-28dnv). Honest constructions still
+  # ★ THE COMPLETION WITNESS KEEPS WHAT THE ENCODER PROMISED. Honest constructions still
   # decide by their declared subject, `hasDeclaredSubject` answers only for a value its producer completed,
   # and the comparison never applies a builder: the registry below aborts if it is, and an abort is
   # uncatchable, so a build that forces the behaviour reds the whole suite rather than this cell.

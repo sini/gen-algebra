@@ -5,7 +5,7 @@
     # ★ CI'S INPUTS ARE CI'S OWN, AND THAT IS A RULING RATHER THAN A CONVENIENCE. The
     # zero-inputs contract binds the LIBRARY — `../lib` and the root flake — because what it
     # protects is a CONSUMER's closure, and a consumer resolves `../lib`, never this lock. Owner-
-    # ruled 2026-08-20 (den-hoag-soa1), verbatim: "ci/ has its own flake."
+    # ruled 2026-08-20, verbatim: "ci/ has its own flake."
     #
     # So the suite takes the REAL mint. It used to inject a stand-in, which could carry the
     # constructor's arms and nothing else — the encoder's domain, its bounds and its refusals were

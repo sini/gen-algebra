@@ -1,4 +1,4 @@
-# The one first-order term algebra (den-hoag-lwbb1 unit 1).
+# The one first-order term algebra.
 #
 # EXTRACTED from gen-bind's BodyTerm (`lib/crossing-term.nix` @ f924147): its formers, its
 # `InertValue` walk, its closed primitive table, its refusal codes and witnesses, with gen-prelude
@@ -30,7 +30,7 @@ let
 
   # A refusal is recognised by its exact shape, so a slot payload that merely has a `left` is not one:
   # `refuse` always names its code by a string. Exported, so a consumer recognises a refusal through
-  # this predicate and never by a shape test of its own (den-hoag-s1ua7).
+  # this predicate and never by a shape test of its own.
   isRefusal =
     v:
     builtins.isAttrs v
@@ -197,7 +197,7 @@ let
   };
   # A child term enters as its digest. A non-term child of `Attrs` can only be well-formed as a module
   # slot payload (a module: an attrset, a path or a function), and enters as a fixed tag, its payload
-  # outside the mint (ADR-0034 `den-hoag-a0gc`). Any other non-term child is ill-formed and makes the
+  # outside the mint (ADR-0034). Any other non-term child is ill-formed and makes the
   # term unmintable, so two ill-formed terms never share an identity.
   slotShaped = v: builtins.isFunction v || builtins.isPath v || (builtins.isAttrs v && !(isTerm v));
   encodeChild =

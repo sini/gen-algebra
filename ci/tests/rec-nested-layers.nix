@@ -403,7 +403,7 @@ in
       };
     };
 
-    # Layer order over shape (den-hoag-qif85): the last layer providing a path wins whatever
+    # Layer order over shape: the last layer providing a path wins whatever
     # its shape. A non-attrset resets the path; later attrsets merge onto what the reset left.
     test-fold-nested-scalar-over-subtree = {
       expr = record.foldNestedLayers {
@@ -599,7 +599,7 @@ in
       };
     };
 
-    # Controls: the same value before and after den-hoag-qif85.
+    # Controls: the same value before and after the layer-order rule.
     test-fold-nested-subtree-over-scalar = {
       expr = record.foldNestedLayers {
         layers = [

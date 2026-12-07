@@ -1,4 +1,4 @@
-# (c+) — den-hoag-markof-partial-preimage-znfjq: per-component preimage tags, a composite's
+# (c+) — per-component preimage tags, a composite's
 # components to its tags and sealed subjects, and the collision refusal. gen-schema's kind mark and
 # gen-aspects' `cnf` identity both call this.
 {
@@ -49,7 +49,7 @@ in
     # Every shape a component can take, each to its own tag.
     test-preimage-tag-covers-every-shape = {
       expr = {
-        # a registered construction declares a compared subject and mints nothing (den-hoag-hhki8)
+        # a registered construction declares a compared subject and mints nothing
         registeredIsSealed = tag registered;
         unmintable = tag { __mint.unmintable.ctor = "c"; };
         unmigrated = tag {
@@ -83,7 +83,7 @@ in
         partial = sealedMarker;
       };
     };
-    # The constant tags minted once per partial application (den-hoag-a7c9r) are the mint's own answer
+    # The constant tags minted once per partial application are the mint's own answer
     # for `null`, `[ ]` and `{ }`, through both entries, and the three stay distinct.
     test-constant-tags-are-the-mints-answer = {
       expr =
@@ -409,7 +409,7 @@ in
       };
     };
     # A sealed component is handed over WHOLE, `__id` key and all: no field of a compared value is an
-    # accessor to exclude, since demanding an identity is gen-types' `idOf` (den-hoag-6orb8 A1). Reds
+    # accessor to exclude, since demanding an identity is gen-types' `idOf`. Reds
     # on a build that still strips the retired field from a component carrying it.
     test-a-sealed-component-is-compared-whole = {
       expr =

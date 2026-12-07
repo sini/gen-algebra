@@ -46,7 +46,7 @@ let
   # This discipline lives HERE, with the constructor that emits the tag, and any key site reads it
   # from here rather than keeping its own copy: one tagged sum with two readers is how the two stop
   # agreeing. This library's own key site, the `search` runner's continuation dedup, was retired
-  # under ADR-0008 §1 (den-hoag-b7u1v); the discipline and its obligations stay with the tag.
+  # under ADR-0008 §1; the discipline and its obligations stay with the tag.
   #
   # ★ THAT CONSOLIDATION IS REPO-LOCAL, AND CLAIMING MORE WOULD OVERSTATE IT. gen-types and
   # gen-dispatch keep definitions of their own; gen-types takes this library as an input (the mint is
@@ -364,7 +364,7 @@ let
     else
       throw "gen-algebra: comparisonSubject: `${nameOf v}' is not the value its producer completed: ${st.refused or st.compared}; build the change through its producer";
 
-  # ── per-component preimage tags (c+), den-hoag-markof-partial-preimage-znfjq ──
+  # ── per-component preimage tags (c+) ──
   #
   # A composite whose components sit on different ADR-0034 regimes stays MINTED: each component
   # enters its preimage as a TAG, "a sealed site gets no identity, a total tagged field", and the
@@ -399,7 +399,7 @@ let
   };
   # `null`, `[ ]` and `{ }` are most of a kind's inert components (an absent function, an empty
   # collection, no opaque module), and each tag is the mint's answer for a constant: minted once per
-  # mint and shared, byte-identical to minting it per component (den-hoag-a7c9r). A caller sharing
+  # mint and shared, byte-identical to minting it per component. A caller sharing
   # the partial application (`preimageTagOf hashIdentity`, `componentsPreimage hashIdentity`) shares
   # them.
   preimageTagOf =
@@ -811,7 +811,7 @@ let
           # encoder-built value. It IS `args`: there is no second thing to under-supply.
           closure = args;
 
-          # ★ COMPARED, NEVER MINTED (den-hoag-hhki8; ADR-0034's compared regime). The coordinate above
+          # ★ COMPARED, NEVER MINTED (ADR-0034's compared regime). The coordinate above
           # discharges only CONDITIONALLY, on the declared `revision`, so a digest over it is fit as a
           # decision predicate and never as a key. The value therefore carries no mint: it DECLARES its
           # comparison subject, the registry coordinate, the constructor and the inert argument value
