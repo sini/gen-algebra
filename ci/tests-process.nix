@@ -54,8 +54,8 @@
           [ "$rc" -eq 0 ] || die "$1" "expected exit 0, got $rc: $(tail -n 3 "$TMPDIR/err")"
         }
 
-        # den-hoag-9gjv6 · `{ }` is a constant component, so its tag is minted once per partial
-        # application of `preimageTagOf`, as `null`'s and `[ ]`'s are (den-hoag-a7c9r): eight empty
+        # `{ }` is a constant component, so its tag is minted once per partial
+        # application of `preimageTagOf`, as `null`'s and `[ ]`'s are: eight empty
         # attrsets through one application mint once. A tag minted per component mints eight times.
         spyArm empty-attrs-mints-1
         [ "$val" = "1" ] || die empty-attrs-mints-1 "expected value 1, got '$val'"
