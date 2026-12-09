@@ -136,7 +136,7 @@ first line of each):
   through gen-scope's `sameKindValue`. The mint itself is gen-identity's `hashIdentity`, injected; this library authors the
   sum that carries its result. One other library defines its own `identityOf` over it
   (gen-dispatch `lib/core/rule.nix`); gen-select and gen-types import this one. The parity of those
-  definitions is `den-hoag-xxybl`'s. **Home defaulted, reversible** (arm A): re-opened if
+  definitions is a deferred guarantee, not yet checked. **Home defaulted, reversible** (arm A): re-opened if
   `den-hoag-7gp66` OQ1 places the identity readers at gen-identity.
 - `__sealed` — writers gen-types (`lib/checkers.nix` `mkIdentity`, which gen-schema's `refined` calls) and gen-schema (`lib/entry-type.nix` `mkSchemaEntryType`, both branches), copied through by gen-merge (`lib/types.nix`, `lib/interface.nix`, listed in `deriveClasses.identity`); readers `sealsSomething`, `componentsPreimage`, `propagatesDeparture` and `conservativeEq` (`lib/intensional.nix`); read by gen-types (`lib/default.nix`, `typeEq`, `idOf` and `payloadOf`), gen-schema (`lib/entry-type.nix`, `kindEq`), gen-merge (`lib/default.nix`, `completeParametric`), gen-scope (`lib/cascade.nix`, `kindValueDefect` and `sameKindValue`) and gen-select (`lib/default.nix`, `kindKey` and `projectedKindKey`); pinned by gen (`ci/surface-paths.nix`):
   the map from each SEALED component's path to its comparison subject (a lambda in its slot, a
